@@ -1,0 +1,63 @@
+@model TechSolutionsTI.Models.SucursalCliente
+
+@{
+    ViewData["Title"] = "Editar Sucursal";
+}
+
+<h1>Editar Sucursal</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="SucursalId" />
+            <div class="mb-3">
+                <label asp-for="ClienteId" class="form-label">Cliente</label>
+                <select asp-for="ClienteId" class="form-select" asp-items="ViewBag.ClienteId"></select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="CodigoSucursal" class="form-label"></label>
+                <input asp-for="CodigoSucursal" class="form-control" />
+                <span asp-validation-for="CodigoSucursal" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="NombreSucursal" class="form-label"></label>
+                <input asp-for="NombreSucursal" class="form-control" />
+                <span asp-validation-for="NombreSucursal" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Provincia" class="form-label"></label>
+                <input asp-for="Provincia" class="form-control" />
+                <span asp-validation-for="Provincia" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Municipio" class="form-label"></label>
+                <input asp-for="Municipio" class="form-control" />
+                <span asp-validation-for="Municipio" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Direccion" class="form-label"></label>
+                <input asp-for="Direccion" class="form-control" />
+                <span asp-validation-for="Direccion" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Telefono" class="form-label"></label>
+                <input asp-for="Telefono" class="form-control" />
+                <span asp-validation-for="Telefono" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Estado" class="form-label"></label>
+                <select asp-for="Estado" class="form-select">
+                    <option value="Activo">Activo</option>
+                    <option value="Inactivo">Inactivo</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

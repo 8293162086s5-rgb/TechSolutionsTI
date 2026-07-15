@@ -1,0 +1,305 @@
+@model TechSolutionsTI.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="mb-4">
+    <h1 class="fw-bold" style="color:#1b2838;">Panel Principal</h1>
+    <p class="text-muted">Sistema de Gestión de Soporte Técnico Empresarial — Tech Solutions TI</p>
+</div>
+
+<!-- ===================== TARJETAS DE ESTADISTICAS ===================== -->
+<div class="row g-3 mb-4">
+    <div class="col-md-2">
+        <div class="card text-center shadow-sm border-0" style="border-left: 4px solid #1b2838 !important;">
+            <div class="card-body">
+                <div class="text-muted small">Clientes</div>
+                <div class="fs-3 fw-bold">@Model.TotalClientes</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card text-center shadow-sm border-0" style="border-left: 4px solid #0d6efd !important;">
+            <div class="card-body">
+                <div class="text-muted small">Tickets Totales</div>
+                <div class="fs-3 fw-bold">@Model.TotalTickets</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card text-center shadow-sm border-0" style="border-left: 4px solid #dc3545 !important;">
+            <div class="card-body">
+                <div class="text-muted small">Abiertos</div>
+                <div class="fs-3 fw-bold text-danger">@Model.TicketsAbiertos</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card text-center shadow-sm border-0" style="border-left: 4px solid #ffc107 !important;">
+            <div class="card-body">
+                <div class="text-muted small">En Proceso</div>
+                <div class="fs-3 fw-bold text-warning">@Model.TicketsEnProceso</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card text-center shadow-sm border-0" style="border-left: 4px solid #198754 !important;">
+            <div class="card-body">
+                <div class="text-muted small">Cerrados</div>
+                <div class="fs-3 fw-bold text-success">@Model.TicketsCerrados</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card text-center shadow-sm border-0" style="border-left: 4px solid #6c757d !important;">
+            <div class="card-body">
+                <div class="text-muted small">Técnicos Activos</div>
+                <div class="fs-3 fw-bold">@Model.TotalTecnicos</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== GRAFICOS DE BARRAS SIMPLES (CSS) ===================== -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h6 class="fw-bold mb-3">Tickets por Prioridad</h6>
+                @{ var maxPrioridad = Model.TicketsPorPrioridad.Any() ? Model.TicketsPorPrioridad.Max(x => x.Cantidad) : 1; }
+                @foreach (var item in Model.TicketsPorPrioridad)
+                {
+                    var pct = maxPrioridad > 0 ? (item.Cantidad * 100 / maxPrioridad) : 0;
+                    var color = item.Etiqueta switch {
+                        "Crítica" => "bg-danger",
+                        "Alta" => "bg-warning",
+                        "Media" => "bg-info",
+                        _ => "bg-secondary"
+                    };
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between small">
+                            <span>@item.Etiqueta</span>
+                            <span>@item.Cantidad</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar @color" style="width: @pct%"></div>
+                        </div>
+                    </div>
+                }
+                @if (!Model.TicketsPorPrioridad.Any())
+                {
+                    <p class="text-muted small">No hay tickets registrados todavía.</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h6 class="fw-bold mb-3">Tickets por Categoría</h6>
+                @{ var maxCategoria = Model.TicketsPorCategoria.Any() ? Model.TicketsPorCategoria.Max(x => x.Cantidad) : 1; }
+                @foreach (var item in Model.TicketsPorCategoria)
+                {
+                    var pct = maxCategoria > 0 ? (item.Cantidad * 100 / maxCategoria) : 0;
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between small">
+                            <span>@item.Etiqueta</span>
+                            <span>@item.Cantidad</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-primary" style="width: @pct%"></div>
+                        </div>
+                    </div>
+                }
+                @if (!Model.TicketsPorCategoria.Any())
+                {
+                    <p class="text-muted small">No hay tickets registrados todavía.</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h6 class="fw-bold mb-3">Asignaciones por Técnico</h6>
+                @{ var maxTecnico = Model.TicketsPorTecnico.Any() ? Model.TicketsPorTecnico.Max(x => x.Cantidad) : 1; }
+                @foreach (var item in Model.TicketsPorTecnico)
+                {
+                    var pct = maxTecnico > 0 ? (item.Cantidad * 100 / maxTecnico) : 0;
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between small">
+                            <span>@item.Etiqueta</span>
+                            <span>@item.Cantidad</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-dark" style="width: @pct%"></div>
+                        </div>
+                    </div>
+                }
+                @if (!Model.TicketsPorTecnico.Any())
+                {
+                    <p class="text-muted small">No hay asignaciones registradas todavía.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== TICKETS RECIENTES ===================== -->
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <h6 class="fw-bold mb-3">Tickets Recientes</h6>
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Número</th>
+                    <th>Cliente</th>
+                    <th>Categoría</th>
+                    <th>Prioridad</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model.TicketsRecientes)
+                {
+                    <tr>
+                        <td><a asp-controller="Tickets" asp-action="Details" asp-route-id="@t.TicketId">@t.NumeroTicket</a></td>
+                        <td>@t.Cliente?.NombreCliente</td>
+                        <td>@t.Categoria?.NombreCategoria</td>
+                        <td>@t.Prioridad</td>
+                        <td><span class="badge bg-secondary">@t.Estado</span></td>
+                    </tr>
+                }
+                @if (!Model.TicketsRecientes.Any())
+                {
+                    <tr><td colspan="5" class="text-muted text-center">No hay tickets registrados todavía.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ===================== ACCESOS RAPIDOS ===================== -->
+<h5 class="fw-bold mb-3" style="color:#1b2838;">Accesos Rápidos</h5>
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <a asp-controller="Clientes" asp-action="Index" class="text-decoration-none">
+            <div class="card h-100 shadow-sm dashboard-card">
+                <div class="card-body text-center">
+                    <div class="dashboard-icon">🏢</div>
+                    <h6 class="card-title mt-2">Clientes</h6>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a asp-controller="SucursalesCliente" asp-action="Index" class="text-decoration-none">
+            <div class="card h-100 shadow-sm dashboard-card">
+                <div class="card-body text-center">
+                    <div class="dashboard-icon">📍</div>
+                    <h6 class="card-title mt-2">Sucursales</h6>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a asp-controller="ActivosTecnologicos" asp-action="Index" class="text-decoration-none">
+            <div class="card h-100 shadow-sm dashboard-card">
+                <div class="card-body text-center">
+                    <div class="dashboard-icon">💻</div>
+                    <h6 class="card-title mt-2">Activos Tecnológicos</h6>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a asp-controller="Tickets" asp-action="Index" class="text-decoration-none">
+            <div class="card h-100 shadow-sm dashboard-card">
+                <div class="card-body text-center">
+                    <div class="dashboard-icon">🎫</div>
+                    <h6 class="card-title mt-2">Tickets</h6>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a asp-controller="CategoriasServicio" asp-action="Index" class="text-decoration-none">
+            <div class="card h-100 shadow-sm dashboard-card">
+                <div class="card-body text-center">
+                    <div class="dashboard-icon">🗂️</div>
+                    <h6 class="card-title mt-2">Categorías de Servicio</h6>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    @if (User.IsInRole("Administrador"))
+    {
+        <div class="col-md-3">
+            <a asp-controller="Tecnicos" asp-action="Index" class="text-decoration-none">
+                <div class="card h-100 shadow-sm dashboard-card">
+                    <div class="card-body text-center">
+                        <div class="dashboard-icon">🛠️</div>
+                        <h6 class="card-title mt-2">Técnicos</h6>
+                    </div>
+                </div>
+            </a>
+        </div>
+    }
+
+    <div class="col-md-3">
+        <a asp-controller="AsignacionesTicket" asp-action="Index" class="text-decoration-none">
+            <div class="card h-100 shadow-sm dashboard-card">
+                <div class="card-body text-center">
+                    <div class="dashboard-icon">📋</div>
+                    <h6 class="card-title mt-2">Asignaciones</h6>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    @if (User.IsInRole("Administrador"))
+    {
+        <div class="col-md-3">
+            <a asp-controller="Usuarios" asp-action="Index" class="text-decoration-none">
+                <div class="card h-100 shadow-sm dashboard-card">
+                    <div class="card-body text-center">
+                        <div class="dashboard-icon">👤</div>
+                        <h6 class="card-title mt-2">Usuarios</h6>
+                    </div>
+                </div>
+            </a>
+        </div>
+    }
+
+</div>
+
+<style>
+    .dashboard-card {
+        border: none;
+        border-radius: 12px;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.12) !important;
+    }
+
+    .dashboard-icon {
+        font-size: 1.8rem;
+    }
+
+    .card-title {
+        color: #1b2838;
+        font-weight: 600;
+    }
+</style>

@@ -1,0 +1,39 @@
+@model IEnumerable<TechSolutionsTI.Models.CategoriaServicio>
+
+@{
+    ViewData["Title"] = "Categorías de Servicio";
+}
+
+<h1>Categorías de Servicio</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary btn-sm">+ Crear Nueva</a>
+</p>
+<table class="table table-striped table-hover align-middle">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.NombreCategoria)</th>
+            <th>@Html.DisplayNameFor(model => model.PrioridadDefault)</th>
+            <th>@Html.DisplayNameFor(model => model.TiempoRespuestaHoras)</th>
+            <th>Registrada por</th>
+            <th>@Html.DisplayNameFor(model => model.Estado)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.NombreCategoria)</td>
+            <td>@Html.DisplayFor(modelItem => item.PrioridadDefault)</td>
+            <td>@item.TiempoRespuestaHoras hrs</td>
+            <td>@item.Usuario?.NombreUsuario</td>
+            <td><span class="badge bg-secondary">@item.Estado</span></td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.CategoriaId" class="btn btn-sm btn-outline-primary">Editar</a>
+                <a asp-action="Details" asp-route-id="@item.CategoriaId" class="btn btn-sm btn-outline-secondary">Detalles</a>
+                <a asp-action="Delete" asp-route-id="@item.CategoriaId" class="btn btn-sm btn-outline-danger">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

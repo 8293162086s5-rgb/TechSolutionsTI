@@ -1,0 +1,52 @@
+@model TechSolutionsTI.Models.AsignacionTicket
+
+@{
+    ViewData["Title"] = "Editar Asignación";
+}
+
+<h1>Editar Asignación de Ticket</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="AsignacionId" />
+            <input type="hidden" asp-for="FechaAsignacion" />
+            <div class="mb-3">
+                <label asp-for="TicketId" class="form-label">Ticket</label>
+                <select asp-for="TicketId" class="form-select" asp-items="ViewBag.TicketId"></select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="TecnicoId" class="form-label">Técnico</label>
+                <select asp-for="TecnicoId" class="form-select" asp-items="ViewBag.TecnicoId"></select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="FechaAceptacion" class="form-label"></label>
+                <input asp-for="FechaAceptacion" class="form-control" type="datetime-local" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="FechaCierre" class="form-label"></label>
+                <input asp-for="FechaCierre" class="form-control" type="datetime-local" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Estado" class="form-label"></label>
+                <select asp-for="Estado" class="form-select">
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="Aceptada">Aceptada</option>
+                    <option value="En Proceso">En Proceso</option>
+                    <option value="Cerrada">Cerrada</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Observaciones" class="form-label"></label>
+                <textarea asp-for="Observaciones" class="form-control" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

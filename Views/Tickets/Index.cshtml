@@ -1,0 +1,84 @@
+@model IEnumerable<TechSolutionsTI.Models.Ticket>
+
+@{
+    ViewData["Title"] = "Tickets";
+}
+
+<h1>Tickets de Soporte</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary btn-sm">+ Crear Nuevo</a>
+</p>
+
+<!-- ===================== BARRA DE BUSQUEDA Y FILTROS ===================== -->
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input type="text" name="busqueda" value="@ViewData["BusquedaActual"]" class="form-control" placeholder="Buscar por número, cliente o descripción..." />
+    </div>
+    <div class="col-md-3">
+        <select name="estado" class="form-select">
+            <option value="">-- Todos los estados --</option>
+            <option value="Abierto" selected="@("Abierto".Equals(ViewData["EstadoActual"]))">Abierto</option>
+            <option value="En Proceso" selected="@("En Proceso".Equals(ViewData["EstadoActual"]))">En Proceso</option>
+            <option value="Cerrado" selected="@("Cerrado".Equals(ViewData["EstadoActual"]))">Cerrado</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="prioridad" class="form-select">
+            <option value="">-- Todas las prioridades --</option>
+            <option value="Baja" selected="@("Baja".Equals(ViewData["PrioridadActual"]))">Baja</option>
+            <option value="Media" selected="@("Media".Equals(ViewData["PrioridadActual"]))">Media</option>
+            <option value="Alta" selected="@("Alta".Equals(ViewData["PrioridadActual"]))">Alta</option>
+            <option value="Crítica" selected="@("Crítica".Equals(ViewData["PrioridadActual"]))">Crítica</option>
+        </select>
+    </div>
+    <div class="col-md-1">
+        <button type="submit" class="btn btn-outline-primary w-100">Filtrar</button>
+    </div>
+</form>
+
+<table class="table table-striped table-hover align-middle">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.NumeroTicket)</th>
+            <th>Cliente</th>
+            <th>Categoría</th>
+            <th>@Html.DisplayNameFor(model => model.Prioridad)</th>
+            <th>@Html.DisplayNameFor(model => model.FechaCreacion)</th>
+            <th>@Html.DisplayNameFor(model => model.Estado)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.NumeroTicket)</td>
+            <td>@item.Cliente?.NombreCliente</td>
+            <td>@item.Categoria?.NombreCategoria</td>
+            <td>
+                @{
+                    var badgeClass = item.Prioridad switch {
+                        "Crítica" => "bg-danger",
+                        "Alta" => "bg-warning text-dark",
+                        "Media" => "bg-info text-dark",
+                        _ => "bg-secondary"
+                    };
+                }
+                <span class="badge @badgeClass">@item.Prioridad</span>
+            </td>
+            <td>@item.FechaCreacion.ToString("dd/MM/yyyy")</td>
+            <td><span class="badge bg-dark">@item.Estado</span></td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.TicketId" class="btn btn-sm btn-outline-primary">Editar</a>
+                <a asp-action="Details" asp-route-id="@item.TicketId" class="btn btn-sm btn-outline-secondary">Detalles</a>
+                <a asp-action="Delete" asp-route-id="@item.TicketId" class="btn btn-sm btn-outline-danger">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <p class="text-muted text-center">No se encontraron tickets con esos criterios.</p>
+}

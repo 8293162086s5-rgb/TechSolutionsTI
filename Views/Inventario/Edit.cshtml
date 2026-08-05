@@ -1,0 +1,21 @@
+@model TechSolutionsTI.Models.Inventario
+@{ ViewData["Title"] = "Editar Artículo"; }
+<h1>Editar Artículo de Inventario</h1>
+<div class="row"><div class="col-md-6">
+<form asp-action="Edit">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="InventarioId" />
+    <div class="mb-3"><label asp-for="CodigoArticulo" class="form-label"></label><input asp-for="CodigoArticulo" class="form-control" /><span asp-validation-for="CodigoArticulo" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="NombreArticulo" class="form-label"></label><input asp-for="NombreArticulo" class="form-control" /><span asp-validation-for="NombreArticulo" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Categoria" class="form-label"></label><input asp-for="Categoria" class="form-control" /><span asp-validation-for="Categoria" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="CantidadDisponible" class="form-label"></label><input asp-for="CantidadDisponible" class="form-control" type="number" /><span asp-validation-for="CantidadDisponible" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="StockMinimo" class="form-label"></label><input asp-for="StockMinimo" class="form-control" type="number" /><span asp-validation-for="StockMinimo" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Ubicacion" class="form-label"></label><input asp-for="Ubicacion" class="form-control" /></div>
+    <div class="mb-3"><label asp-for="Estado" class="form-label"></label>
+        <select asp-for="Estado" class="form-select"><option value="Activo">Activo</option><option value="Inactivo">Inactivo</option></select>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

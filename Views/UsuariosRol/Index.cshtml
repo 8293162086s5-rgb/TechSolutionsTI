@@ -1,0 +1,31 @@
+@model IEnumerable<TechSolutionsTI.Models.UsuarioRol>
+@{ ViewData["Title"] = "Usuarios y Roles"; }
+<h1>Asignación de Roles a Usuarios</h1>
+<p><a asp-action="Create" class="btn btn-primary btn-sm">+ Crear Nueva</a></p>
+<table class="table table-striped table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Usuario</th>
+            <th>Rol</th>
+            <th>@Html.DisplayNameFor(model => model.FechaAsignacion)</th>
+            <th>Estado</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.Usuario?.NombreUsuario</td>
+            <td>@item.Rol?.NombreRol</td>
+            <td>@item.FechaAsignacion.ToString("dd/MM/yyyy")</td>
+            <td>@(item.Estado ? "Activo" : "Inactivo")</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.UsuarioRolId" class="btn btn-sm btn-outline-primary">Editar</a>
+                <a asp-action="Details" asp-route-id="@item.UsuarioRolId" class="btn btn-sm btn-outline-secondary">Detalles</a>
+                <a asp-action="Delete" asp-route-id="@item.UsuarioRolId" class="btn btn-sm btn-outline-danger">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+@if (!Model.Any()) { <p class="text-muted text-center">No hay asignaciones registradas todavía.</p> }

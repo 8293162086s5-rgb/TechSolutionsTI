@@ -8,11 +8,11 @@ namespace TechSolutionsTI.Models
         [Key]
         public int AsignacionId { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Debe seleccionar un ticket.")]
         [Display(Name = "Ticket")]
         public int TicketId { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Debe seleccionar un técnico.")]
         [Display(Name = "Técnico")]
         public int TecnicoId { get; set; }
 
@@ -25,10 +25,10 @@ namespace TechSolutionsTI.Models
         [Display(Name = "Fecha de Cierre")]
         public DateTime? FechaCierre { get; set; }
 
-        [StringLength(20)]
+        [StringLength(20, ErrorMessage = "El estado no puede tener más de {1} caracteres.")]
         public string Estado { get; set; } = "Pendiente";
 
-        [StringLength(255)]
+        [StringLength(255, ErrorMessage = "Las observaciones no pueden tener más de {1} caracteres.")]
         public string? Observaciones { get; set; }
 
         [ForeignKey("TicketId")]

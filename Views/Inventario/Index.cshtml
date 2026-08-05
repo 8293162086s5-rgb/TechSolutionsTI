@@ -1,0 +1,31 @@
+@model IEnumerable<TechSolutionsTI.Models.Inventario>
+@{ ViewData["Title"] = "Inventario"; }
+<h1>Inventario</h1>
+<p><a asp-action="Create" class="btn btn-primary btn-sm">+ Crear Nuevo</a></p>
+<table class="table table-striped table-hover align-middle">
+    <thead><tr>
+        <th>@Html.DisplayNameFor(model => model.CodigoArticulo)</th>
+        <th>@Html.DisplayNameFor(model => model.NombreArticulo)</th>
+        <th>@Html.DisplayNameFor(model => model.Categoria)</th>
+        <th>Disponible</th><th>Mínimo</th><th>Estado</th><th></th>
+    </tr></thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr class="@(item.CantidadDisponible <= item.StockMinimo ? "table-danger" : "")">
+            <td>@Html.DisplayFor(modelItem => item.CodigoArticulo)</td>
+            <td>@Html.DisplayFor(modelItem => item.NombreArticulo)</td>
+            <td>@Html.DisplayFor(modelItem => item.Categoria)</td>
+            <td>@item.CantidadDisponible</td>
+            <td>@item.StockMinimo</td>
+            <td><span class="badge bg-secondary">@item.Estado</span></td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.InventarioId" class="btn btn-sm btn-outline-primary">Editar</a>
+                <a asp-action="Details" asp-route-id="@item.InventarioId" class="btn btn-sm btn-outline-secondary">Detalles</a>
+                <a asp-action="Delete" asp-route-id="@item.InventarioId" class="btn btn-sm btn-outline-danger">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+@if (!Model.Any()) { <p class="text-muted text-center">No hay artículos en inventario todavía.</p> }
+<p class="text-muted small">Las filas en rojo indican artículos por debajo del stock mínimo.</p>

@@ -12,11 +12,14 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="TicketId" />
             <input type="hidden" asp-for="FechaCreacion" />
+            <input type="hidden" asp-for="NumeroTicket" />
+
             <div class="mb-3">
-                <label asp-for="NumeroTicket" class="form-label"></label>
-                <input asp-for="NumeroTicket" class="form-control" />
-                <span asp-validation-for="NumeroTicket" class="text-danger"></span>
+                <label class="form-label">Número de Ticket</label>
+                <input value="@Model.NumeroTicket" class="form-control" readonly disabled />
+                <small class="text-muted">El número de ticket no se puede modificar una vez creado.</small>
             </div>
+
             <div class="mb-3">
                 <label asp-for="ClienteId" class="form-label">Cliente</label>
                 <select asp-for="ClienteId" class="form-select" asp-items="ViewBag.ClienteId"></select>

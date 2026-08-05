@@ -1,0 +1,33 @@
+@model IEnumerable<TechSolutionsTI.Models.EmpresaSoporte>
+@{ ViewData["Title"] = "Empresa de Soporte"; }
+<h1>Empresa de Soporte</h1>
+<p><a asp-action="Create" class="btn btn-primary btn-sm">+ Crear Nueva</a></p>
+<table class="table table-striped table-hover align-middle">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.NombreEmpresa)</th>
+            <th>@Html.DisplayNameFor(model => model.Rnc)</th>
+            <th>@Html.DisplayNameFor(model => model.Telefono)</th>
+            <th>@Html.DisplayNameFor(model => model.Correo)</th>
+            <th>@Html.DisplayNameFor(model => model.SitioWeb)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.NombreEmpresa)</td>
+            <td>@Html.DisplayFor(modelItem => item.Rnc)</td>
+            <td>@Html.DisplayFor(modelItem => item.Telefono)</td>
+            <td>@Html.DisplayFor(modelItem => item.Correo)</td>
+            <td>@Html.DisplayFor(modelItem => item.SitioWeb)</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.EmpresaId" class="btn btn-sm btn-outline-primary">Editar</a>
+                <a asp-action="Details" asp-route-id="@item.EmpresaId" class="btn btn-sm btn-outline-secondary">Detalles</a>
+                <a asp-action="Delete" asp-route-id="@item.EmpresaId" class="btn btn-sm btn-outline-danger">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+@if (!Model.Any()) { <p class="text-muted text-center">No hay empresas registradas todavía.</p> }

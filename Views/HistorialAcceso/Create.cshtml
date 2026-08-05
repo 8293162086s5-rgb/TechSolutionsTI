@@ -1,0 +1,19 @@
+@model TechSolutionsTI.Models.HistorialAcceso
+@{ ViewData["Title"] = "Registrar Acceso"; }
+<h1>Registrar Acceso</h1>
+<div class="row"><div class="col-md-6">
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="UsuarioId" class="form-label">Usuario</label>
+        <select asp-for="UsuarioId" class="form-select" asp-items="ViewBag.UsuarioId"><option value="">-- Seleccione un usuario --</option></select>
+    </div>
+    <div class="mb-3"><label asp-for="DireccionIP" class="form-label"></label><input asp-for="DireccionIP" class="form-control" /></div>
+    <div class="mb-3"><label asp-for="Navegador" class="form-label"></label><input asp-for="Navegador" class="form-control" /></div>
+    <div class="mb-3"><label asp-for="SistemaOperativo" class="form-label"></label><input asp-for="SistemaOperativo" class="form-control" /></div>
+    <div class="mb-3"><label asp-for="Ubicacion" class="form-label"></label><input asp-for="Ubicacion" class="form-control" /></div>
+    <div class="mb-3 form-check"><input asp-for="Exitoso" class="form-check-input" checked /><label asp-for="Exitoso" class="form-check-label"></label></div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

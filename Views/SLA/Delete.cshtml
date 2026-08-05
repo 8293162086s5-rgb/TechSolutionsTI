@@ -1,0 +1,15 @@
+@model TechSolutionsTI.Models.SLA
+@{ ViewData["Title"] = "Eliminar SLA"; }
+<h1>Eliminar Acuerdo SLA</h1>
+<h3 class="text-danger">¿Está seguro que desea eliminar este registro?</h3>
+<div class="card" style="max-width: 500px;"><div class="card-body">
+<dl class="row">
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.NombreSLA)</dt><dd class="col-sm-8">@Html.DisplayFor(model => model.NombreSLA)</dd>
+    <dt class="col-sm-4">Contrato</dt><dd class="col-sm-8">@Model.Contrato?.NumeroContrato</dd>
+</dl>
+</div></div>
+<form asp-action="Delete" class="mt-3">
+    <input type="hidden" asp-for="SLAId" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

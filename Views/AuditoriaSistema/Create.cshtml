@@ -1,0 +1,22 @@
+@model TechSolutionsTI.Models.AuditoriaSistema
+@{ ViewData["Title"] = "Registrar Auditoría"; }
+<h1>Registrar Evento de Auditoría</h1>
+<div class="row"><div class="col-md-6">
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="UsuarioId" class="form-label">Usuario</label>
+        <select asp-for="UsuarioId" class="form-select" asp-items="ViewBag.UsuarioId"><option value="">-- Seleccione un usuario --</option></select>
+    </div>
+    <div class="mb-3"><label asp-for="TablaAfectada" class="form-label"></label><input asp-for="TablaAfectada" class="form-control" placeholder="Ej. Cliente, Ticket..." /><span asp-validation-for="TablaAfectada" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="RegistroId" class="form-label"></label><input asp-for="RegistroId" class="form-control" type="number" /><span asp-validation-for="RegistroId" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="AccionRealizada" class="form-label"></label>
+        <select asp-for="AccionRealizada" class="form-select"><option value="Crear">Crear</option><option value="Modificar">Modificar</option><option value="Eliminar">Eliminar</option></select>
+    </div>
+    <div class="mb-3"><label asp-for="ValoresAnteriores" class="form-label"></label><textarea asp-for="ValoresAnteriores" class="form-control" rows="2"></textarea></div>
+    <div class="mb-3"><label asp-for="ValoresNuevos" class="form-label"></label><textarea asp-for="ValoresNuevos" class="form-control" rows="2"></textarea></div>
+    <div class="mb-3"><label asp-for="DireccionIP" class="form-label"></label><input asp-for="DireccionIP" class="form-control" /></div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

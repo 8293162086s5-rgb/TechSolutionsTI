@@ -9,297 +9,196 @@
     <p class="text-muted">Sistema de Gestión de Soporte Técnico Empresarial — Tech Solutions TI</p>
 </div>
 
+<!-- ===================== ALERTAS ===================== -->
+@if (Model.ArticulosStockBajo > 0 || Model.ContratosPorVencer > 0 || Model.NotificacionesNoLeidas > 0 || Model.MantenimientosPendientes > 0)
+{
+    <div class="row g-2 mb-4">
+        @if (Model.ArticulosStockBajo > 0)
+        {
+            <div class="col-md-3">
+                <a asp-controller="Inventario" asp-action="Index" class="text-decoration-none">
+                    <div class="alert alert-danger py-2 mb-0 small">⚠️ @Model.ArticulosStockBajo artículo(s) con stock bajo</div>
+                </a>
+            </div>
+        }
+        @if (Model.ContratosPorVencer > 0)
+        {
+            <div class="col-md-3">
+                <a asp-controller="ContratosServicio" asp-action="Index" class="text-decoration-none">
+                    <div class="alert alert-warning py-2 mb-0 small">📄 @Model.ContratosPorVencer contrato(s) por vencer (30 días)</div>
+                </a>
+            </div>
+        }
+        @if (Model.MantenimientosPendientes > 0)
+        {
+            <div class="col-md-3">
+                <a asp-controller="MantenimientosPreventivos" asp-action="Index" class="text-decoration-none">
+                    <div class="alert alert-info py-2 mb-0 small">🛠️ @Model.MantenimientosPendientes mantenimiento(s) programado(s)</div>
+                </a>
+            </div>
+        }
+        @if (Model.NotificacionesNoLeidas > 0)
+        {
+            <div class="col-md-3">
+                <a asp-controller="Notificaciones" asp-action="Index" class="text-decoration-none">
+                    <div class="alert alert-secondary py-2 mb-0 small">🔔 @Model.NotificacionesNoLeidas notificación(es) sin leer</div>
+                </a>
+            </div>
+        }
+    </div>
+}
+
 <!-- ===================== TARJETAS DE ESTADISTICAS ===================== -->
 <div class="row g-3 mb-4">
     <div class="col-md-2">
         <div class="card text-center shadow-sm border-0" style="border-left: 4px solid #1b2838 !important;">
-            <div class="card-body">
-                <div class="text-muted small">Clientes</div>
-                <div class="fs-3 fw-bold">@Model.TotalClientes</div>
-            </div>
+            <div class="card-body"><div class="text-muted small">Clientes</div><div class="fs-3 fw-bold">@Model.TotalClientes</div></div>
         </div>
     </div>
     <div class="col-md-2">
         <div class="card text-center shadow-sm border-0" style="border-left: 4px solid #0d6efd !important;">
-            <div class="card-body">
-                <div class="text-muted small">Tickets Totales</div>
-                <div class="fs-3 fw-bold">@Model.TotalTickets</div>
-            </div>
+            <div class="card-body"><div class="text-muted small">Tickets Totales</div><div class="fs-3 fw-bold">@Model.TotalTickets</div></div>
         </div>
     </div>
     <div class="col-md-2">
         <div class="card text-center shadow-sm border-0" style="border-left: 4px solid #dc3545 !important;">
-            <div class="card-body">
-                <div class="text-muted small">Abiertos</div>
-                <div class="fs-3 fw-bold text-danger">@Model.TicketsAbiertos</div>
-            </div>
+            <div class="card-body"><div class="text-muted small">Abiertos</div><div class="fs-3 fw-bold text-danger">@Model.TicketsAbiertos</div></div>
         </div>
     </div>
     <div class="col-md-2">
         <div class="card text-center shadow-sm border-0" style="border-left: 4px solid #ffc107 !important;">
-            <div class="card-body">
-                <div class="text-muted small">En Proceso</div>
-                <div class="fs-3 fw-bold text-warning">@Model.TicketsEnProceso</div>
-            </div>
+            <div class="card-body"><div class="text-muted small">En Proceso</div><div class="fs-3 fw-bold text-warning">@Model.TicketsEnProceso</div></div>
         </div>
     </div>
     <div class="col-md-2">
         <div class="card text-center shadow-sm border-0" style="border-left: 4px solid #198754 !important;">
-            <div class="card-body">
-                <div class="text-muted small">Cerrados</div>
-                <div class="fs-3 fw-bold text-success">@Model.TicketsCerrados</div>
-            </div>
+            <div class="card-body"><div class="text-muted small">Cerrados</div><div class="fs-3 fw-bold text-success">@Model.TicketsCerrados</div></div>
         </div>
     </div>
     <div class="col-md-2">
         <div class="card text-center shadow-sm border-0" style="border-left: 4px solid #6c757d !important;">
-            <div class="card-body">
-                <div class="text-muted small">Técnicos Activos</div>
-                <div class="fs-3 fw-bold">@Model.TotalTecnicos</div>
-            </div>
+            <div class="card-body"><div class="text-muted small">Técnicos Activos</div><div class="fs-3 fw-bold">@Model.TotalTecnicos</div></div>
         </div>
     </div>
 </div>
 
-<!-- ===================== GRAFICOS DE BARRAS SIMPLES (CSS) ===================== -->
+<!-- ===================== GRAFICOS ===================== -->
 <div class="row g-4 mb-4">
     <div class="col-md-4">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-body">
-                <h6 class="fw-bold mb-3">Tickets por Prioridad</h6>
-                @{ var maxPrioridad = Model.TicketsPorPrioridad.Any() ? Model.TicketsPorPrioridad.Max(x => x.Cantidad) : 1; }
-                @foreach (var item in Model.TicketsPorPrioridad)
-                {
-                    var pct = maxPrioridad > 0 ? (item.Cantidad * 100 / maxPrioridad) : 0;
-                    var color = item.Etiqueta switch {
-                        "Crítica" => "bg-danger",
-                        "Alta" => "bg-warning",
-                        "Media" => "bg-info",
-                        _ => "bg-secondary"
-                    };
-                    <div class="mb-2">
-                        <div class="d-flex justify-content-between small">
-                            <span>@item.Etiqueta</span>
-                            <span>@item.Cantidad</span>
-                        </div>
-                        <div class="progress" style="height: 8px;">
-                            <div class="progress-bar @color" style="width: @pct%"></div>
-                        </div>
-                    </div>
-                }
-                @if (!Model.TicketsPorPrioridad.Any())
-                {
-                    <p class="text-muted small">No hay tickets registrados todavía.</p>
-                }
-            </div>
-        </div>
+        <div class="card shadow-sm border-0 h-100"><div class="card-body">
+            <h6 class="fw-bold mb-3">Tickets por Prioridad</h6>
+            @{ var maxP = Model.TicketsPorPrioridad.Any() ? Model.TicketsPorPrioridad.Max(x => x.Cantidad) : 1; }
+            @foreach (var item in Model.TicketsPorPrioridad) {
+                var pct = maxP > 0 ? (item.Cantidad * 100 / maxP) : 0;
+                var color = item.Etiqueta switch { "Crítica" => "bg-danger", "Alta" => "bg-warning", "Media" => "bg-info", _ => "bg-secondary" };
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between small"><span>@item.Etiqueta</span><span>@item.Cantidad</span></div>
+                    <div class="progress" style="height: 8px;"><div class="progress-bar @color" style="width: @pct%"></div></div>
+                </div>
+            }
+            @if (!Model.TicketsPorPrioridad.Any()) { <p class="text-muted small">Sin datos todavía.</p> }
+        </div></div>
     </div>
-
     <div class="col-md-4">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-body">
-                <h6 class="fw-bold mb-3">Tickets por Categoría</h6>
-                @{ var maxCategoria = Model.TicketsPorCategoria.Any() ? Model.TicketsPorCategoria.Max(x => x.Cantidad) : 1; }
-                @foreach (var item in Model.TicketsPorCategoria)
-                {
-                    var pct = maxCategoria > 0 ? (item.Cantidad * 100 / maxCategoria) : 0;
-                    <div class="mb-2">
-                        <div class="d-flex justify-content-between small">
-                            <span>@item.Etiqueta</span>
-                            <span>@item.Cantidad</span>
-                        </div>
-                        <div class="progress" style="height: 8px;">
-                            <div class="progress-bar bg-primary" style="width: @pct%"></div>
-                        </div>
-                    </div>
-                }
-                @if (!Model.TicketsPorCategoria.Any())
-                {
-                    <p class="text-muted small">No hay tickets registrados todavía.</p>
-                }
-            </div>
-        </div>
+        <div class="card shadow-sm border-0 h-100"><div class="card-body">
+            <h6 class="fw-bold mb-3">Tickets por Categoría</h6>
+            @{ var maxC = Model.TicketsPorCategoria.Any() ? Model.TicketsPorCategoria.Max(x => x.Cantidad) : 1; }
+            @foreach (var item in Model.TicketsPorCategoria) {
+                var pct = maxC > 0 ? (item.Cantidad * 100 / maxC) : 0;
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between small"><span>@item.Etiqueta</span><span>@item.Cantidad</span></div>
+                    <div class="progress" style="height: 8px;"><div class="progress-bar bg-primary" style="width: @pct%"></div></div>
+                </div>
+            }
+            @if (!Model.TicketsPorCategoria.Any()) { <p class="text-muted small">Sin datos todavía.</p> }
+        </div></div>
     </div>
-
     <div class="col-md-4">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-body">
-                <h6 class="fw-bold mb-3">Asignaciones por Técnico</h6>
-                @{ var maxTecnico = Model.TicketsPorTecnico.Any() ? Model.TicketsPorTecnico.Max(x => x.Cantidad) : 1; }
-                @foreach (var item in Model.TicketsPorTecnico)
-                {
-                    var pct = maxTecnico > 0 ? (item.Cantidad * 100 / maxTecnico) : 0;
-                    <div class="mb-2">
-                        <div class="d-flex justify-content-between small">
-                            <span>@item.Etiqueta</span>
-                            <span>@item.Cantidad</span>
-                        </div>
-                        <div class="progress" style="height: 8px;">
-                            <div class="progress-bar bg-dark" style="width: @pct%"></div>
-                        </div>
-                    </div>
-                }
-                @if (!Model.TicketsPorTecnico.Any())
-                {
-                    <p class="text-muted small">No hay asignaciones registradas todavía.</p>
-                }
-            </div>
-        </div>
+        <div class="card shadow-sm border-0 h-100"><div class="card-body">
+            <h6 class="fw-bold mb-3">Asignaciones por Técnico</h6>
+            @{ var maxT = Model.TicketsPorTecnico.Any() ? Model.TicketsPorTecnico.Max(x => x.Cantidad) : 1; }
+            @foreach (var item in Model.TicketsPorTecnico) {
+                var pct = maxT > 0 ? (item.Cantidad * 100 / maxT) : 0;
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between small"><span>@item.Etiqueta</span><span>@item.Cantidad</span></div>
+                    <div class="progress" style="height: 8px;"><div class="progress-bar bg-dark" style="width: @pct%"></div></div>
+                </div>
+            }
+            @if (!Model.TicketsPorTecnico.Any()) { <p class="text-muted small">Sin datos todavía.</p> }
+        </div></div>
     </div>
 </div>
 
 <!-- ===================== TICKETS RECIENTES ===================== -->
-<div class="card shadow-sm border-0 mb-4">
-    <div class="card-body">
-        <h6 class="fw-bold mb-3">Tickets Recientes</h6>
-        <table class="table table-sm table-hover align-middle mb-0">
-            <thead>
-                <tr>
-                    <th>Número</th>
-                    <th>Cliente</th>
-                    <th>Categoría</th>
-                    <th>Prioridad</th>
-                    <th>Estado</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var t in Model.TicketsRecientes)
-                {
-                    <tr>
-                        <td><a asp-controller="Tickets" asp-action="Details" asp-route-id="@t.TicketId">@t.NumeroTicket</a></td>
-                        <td>@t.Cliente?.NombreCliente</td>
-                        <td>@t.Categoria?.NombreCategoria</td>
-                        <td>@t.Prioridad</td>
-                        <td><span class="badge bg-secondary">@t.Estado</span></td>
-                    </tr>
-                }
-                @if (!Model.TicketsRecientes.Any())
-                {
-                    <tr><td colspan="5" class="text-muted text-center">No hay tickets registrados todavía.</td></tr>
-                }
-            </tbody>
-        </table>
-    </div>
-</div>
+<div class="card shadow-sm border-0 mb-4"><div class="card-body">
+    <h6 class="fw-bold mb-3">Tickets Recientes</h6>
+    <table class="table table-sm table-hover align-middle mb-0">
+        <thead><tr><th>Número</th><th>Cliente</th><th>Categoría</th><th>Prioridad</th><th>Estado</th></tr></thead>
+        <tbody>
+        @foreach (var t in Model.TicketsRecientes) {
+            <tr>
+                <td><a asp-controller="Tickets" asp-action="Details" asp-route-id="@t.TicketId">@t.NumeroTicket</a></td>
+                <td>@t.Cliente?.NombreCliente</td>
+                <td>@t.Categoria?.NombreCategoria</td>
+                <td>@t.Prioridad</td>
+                <td><span class="badge bg-secondary">@t.Estado</span></td>
+            </tr>
+        }
+        @if (!Model.TicketsRecientes.Any()) { <tr><td colspan="5" class="text-muted text-center">No hay tickets registrados todavía.</td></tr> }
+        </tbody>
+    </table>
+</div></div>
 
 <!-- ===================== ACCESOS RAPIDOS ===================== -->
-<h5 class="fw-bold mb-3" style="color:#1b2838;">Accesos Rápidos</h5>
-<div class="row g-4">
-
-    <div class="col-md-3">
-        <a asp-controller="Clientes" asp-action="Index" class="text-decoration-none">
-            <div class="card h-100 shadow-sm dashboard-card">
-                <div class="card-body text-center">
-                    <div class="dashboard-icon">🏢</div>
-                    <h6 class="card-title mt-2">Clientes</h6>
-                </div>
-            </div>
-        </a>
-    </div>
-
-    <div class="col-md-3">
-        <a asp-controller="SucursalesCliente" asp-action="Index" class="text-decoration-none">
-            <div class="card h-100 shadow-sm dashboard-card">
-                <div class="card-body text-center">
-                    <div class="dashboard-icon">📍</div>
-                    <h6 class="card-title mt-2">Sucursales</h6>
-                </div>
-            </div>
-        </a>
-    </div>
-
-    <div class="col-md-3">
-        <a asp-controller="ActivosTecnologicos" asp-action="Index" class="text-decoration-none">
-            <div class="card h-100 shadow-sm dashboard-card">
-                <div class="card-body text-center">
-                    <div class="dashboard-icon">💻</div>
-                    <h6 class="card-title mt-2">Activos Tecnológicos</h6>
-                </div>
-            </div>
-        </a>
-    </div>
-
-    <div class="col-md-3">
-        <a asp-controller="Tickets" asp-action="Index" class="text-decoration-none">
-            <div class="card h-100 shadow-sm dashboard-card">
-                <div class="card-body text-center">
-                    <div class="dashboard-icon">🎫</div>
-                    <h6 class="card-title mt-2">Tickets</h6>
-                </div>
-            </div>
-        </a>
-    </div>
-
-    <div class="col-md-3">
-        <a asp-controller="CategoriasServicio" asp-action="Index" class="text-decoration-none">
-            <div class="card h-100 shadow-sm dashboard-card">
-                <div class="card-body text-center">
-                    <div class="dashboard-icon">🗂️</div>
-                    <h6 class="card-title mt-2">Categorías de Servicio</h6>
-                </div>
-            </div>
-        </a>
-    </div>
-
-    @if (User.IsInRole("Administrador"))
-    {
-        <div class="col-md-3">
-            <a asp-controller="Tecnicos" asp-action="Index" class="text-decoration-none">
-                <div class="card h-100 shadow-sm dashboard-card">
-                    <div class="card-body text-center">
-                        <div class="dashboard-icon">🛠️</div>
-                        <h6 class="card-title mt-2">Técnicos</h6>
-                    </div>
-                </div>
-            </a>
-        </div>
+<h5 class="fw-bold mb-3" style="color:#1b2838;">Soporte</h5>
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><a asp-controller="Clientes" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">🏢</div><h6 class="card-title mt-2">Clientes</h6></div></div></a></div>
+    <div class="col-md-3"><a asp-controller="SucursalesCliente" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">📍</div><h6 class="card-title mt-2">Sucursales</h6></div></div></a></div>
+    <div class="col-md-3"><a asp-controller="ActivosTecnologicos" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">💻</div><h6 class="card-title mt-2">Activos Tecnológicos</h6></div></div></a></div>
+    <div class="col-md-3"><a asp-controller="Tickets" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">🎫</div><h6 class="card-title mt-2">Tickets</h6></div></div></a></div>
+    <div class="col-md-3"><a asp-controller="CategoriasServicio" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">🗂️</div><h6 class="card-title mt-2">Categorías</h6></div></div></a></div>
+    <div class="col-md-3"><a asp-controller="AsignacionesTicket" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">📋</div><h6 class="card-title mt-2">Asignaciones</h6></div></div></a></div>
+    <div class="col-md-3"><a asp-controller="DetallesTicket" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">📝</div><h6 class="card-title mt-2">Bitácora de Tickets</h6></div></div></a></div>
+    @if (User.IsInRole("Administrador")) {
+        <div class="col-md-3"><a asp-controller="Tecnicos" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">🛠️</div><h6 class="card-title mt-2">Técnicos</h6></div></div></a></div>
     }
-
-    <div class="col-md-3">
-        <a asp-controller="AsignacionesTicket" asp-action="Index" class="text-decoration-none">
-            <div class="card h-100 shadow-sm dashboard-card">
-                <div class="card-body text-center">
-                    <div class="dashboard-icon">📋</div>
-                    <h6 class="card-title mt-2">Asignaciones</h6>
-                </div>
-            </div>
-        </a>
-    </div>
-
-    @if (User.IsInRole("Administrador"))
-    {
-        <div class="col-md-3">
-            <a asp-controller="Usuarios" asp-action="Index" class="text-decoration-none">
-                <div class="card h-100 shadow-sm dashboard-card">
-                    <div class="card-body text-center">
-                        <div class="dashboard-icon">👤</div>
-                        <h6 class="card-title mt-2">Usuarios</h6>
-                    </div>
-                </div>
-            </a>
-        </div>
-    }
-
 </div>
 
+<h5 class="fw-bold mb-3" style="color:#1b2838;">Contratos y Mantenimiento</h5>
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><a asp-controller="ContratosServicio" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">📄</div><h6 class="card-title mt-2">Contratos</h6></div></div></a></div>
+    <div class="col-md-3"><a asp-controller="SLA" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">⏱️</div><h6 class="card-title mt-2">Acuerdos SLA</h6></div></div></a></div>
+    <div class="col-md-3"><a asp-controller="MantenimientosPreventivos" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">🔧</div><h6 class="card-title mt-2">Mant. Preventivo</h6></div></div></a></div>
+    <div class="col-md-3"><a asp-controller="MantenimientosCorrectivos" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">🩹</div><h6 class="card-title mt-2">Mant. Correctivo</h6></div></div></a></div>
+</div>
+
+<h5 class="fw-bold mb-3" style="color:#1b2838;">Inventario y Documentos</h5>
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><a asp-controller="Inventario" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">📦</div><h6 class="card-title mt-2">Inventario</h6></div></div></a></div>
+    <div class="col-md-3"><a asp-controller="Repuestos" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">🔩</div><h6 class="card-title mt-2">Repuestos</h6></div></div></a></div>
+    <div class="col-md-3"><a asp-controller="UsosRepuesto" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">📊</div><h6 class="card-title mt-2">Uso de Repuestos</h6></div></div></a></div>
+    <div class="col-md-3"><a asp-controller="Documentos" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">📁</div><h6 class="card-title mt-2">Documentos</h6></div></div></a></div>
+    <div class="col-md-3"><a asp-controller="ContactosCliente" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">👥</div><h6 class="card-title mt-2">Contactos</h6></div></div></a></div>
+    <div class="col-md-3"><a asp-controller="Notificaciones" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">🔔</div><h6 class="card-title mt-2">Notificaciones</h6></div></div></a></div>
+</div>
+
+@if (User.IsInRole("Administrador"))
+{
+    <h5 class="fw-bold mb-3" style="color:#1b2838;">Administración</h5>
+    <div class="row g-3 mb-4">
+        <div class="col-md-3"><a asp-controller="Usuarios" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">👤</div><h6 class="card-title mt-2">Usuarios</h6></div></div></a></div>
+        <div class="col-md-3"><a asp-controller="Roles" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">🔑</div><h6 class="card-title mt-2">Roles</h6></div></div></a></div>
+        <div class="col-md-3"><a asp-controller="Permisos" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">🛡️</div><h6 class="card-title mt-2">Permisos</h6></div></div></a></div>
+        <div class="col-md-3"><a asp-controller="UsuariosRol" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">🔗</div><h6 class="card-title mt-2">Asignación de Roles</h6></div></div></a></div>
+        <div class="col-md-3"><a asp-controller="EmpresaSoporte" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">🏬</div><h6 class="card-title mt-2">Empresa de Soporte</h6></div></div></a></div>
+        <div class="col-md-3"><a asp-controller="HistorialAcceso" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">🕵️</div><h6 class="card-title mt-2">Historial de Accesos</h6></div></div></a></div>
+        <div class="col-md-3"><a asp-controller="AuditoriaSistema" asp-action="Index" class="text-decoration-none"><div class="card h-100 shadow-sm dashboard-card"><div class="card-body text-center"><div class="dashboard-icon">📜</div><h6 class="card-title mt-2">Auditoría</h6></div></div></a></div>
+    </div>
+}
+
 <style>
-    .dashboard-card {
-        border: none;
-        border-radius: 12px;
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .dashboard-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 10px 20px rgba(0,0,0,0.12) !important;
-    }
-
-    .dashboard-icon {
-        font-size: 1.8rem;
-    }
-
-    .card-title {
-        color: #1b2838;
-        font-weight: 600;
-    }
+    .dashboard-card { border: none; border-radius: 12px; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    .dashboard-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.12) !important; }
+    .dashboard-icon { font-size: 1.8rem; }
+    .card-title { color: #1b2838; font-weight: 600; }
 </style>

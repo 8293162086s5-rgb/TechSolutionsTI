@@ -1,0 +1,31 @@
+@model IEnumerable<TechSolutionsTI.Models.SLA>
+@{ ViewData["Title"] = "Acuerdos SLA"; }
+<h1>Acuerdos de Nivel de Servicio (SLA)</h1>
+<p><a asp-action="Create" class="btn btn-primary btn-sm">+ Crear Nuevo</a></p>
+<table class="table table-striped table-hover align-middle">
+    <thead><tr>
+        <th>Contrato</th>
+        <th>@Html.DisplayNameFor(model => model.NombreSLA)</th>
+        <th>T. Respuesta</th><th>T. Resolución</th>
+        <th>@Html.DisplayNameFor(model => model.NivelCriticidad)</th>
+        <th>Estado</th><th></th>
+    </tr></thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.Contrato?.NumeroContrato <span class="text-muted small">(@item.Contrato?.Cliente?.NombreCliente)</span></td>
+            <td>@Html.DisplayFor(modelItem => item.NombreSLA)</td>
+            <td>@item.TiempoRespuesta hrs</td>
+            <td>@item.TiempoResolucion hrs</td>
+            <td>@Html.DisplayFor(modelItem => item.NivelCriticidad)</td>
+            <td><span class="badge bg-secondary">@item.Estado</span></td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.SLAId" class="btn btn-sm btn-outline-primary">Editar</a>
+                <a asp-action="Details" asp-route-id="@item.SLAId" class="btn btn-sm btn-outline-secondary">Detalles</a>
+                <a asp-action="Delete" asp-route-id="@item.SLAId" class="btn btn-sm btn-outline-danger">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+@if (!Model.Any()) { <p class="text-muted text-center">No hay acuerdos SLA registrados todavía.</p> }

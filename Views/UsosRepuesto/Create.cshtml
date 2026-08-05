@@ -1,0 +1,26 @@
+@model TechSolutionsTI.Models.UsoRepuesto
+@{ ViewData["Title"] = "Registrar Uso de Repuesto"; }
+<h1>Registrar Uso de Repuesto</h1>
+<div class="row"><div class="col-md-6">
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="TicketId" class="form-label">Ticket</label>
+        <select asp-for="TicketId" class="form-select" asp-items="ViewBag.TicketId"><option value="">-- Seleccione un ticket --</option></select>
+    </div>
+    <div class="mb-3"><label asp-for="RepuestoId" class="form-label">Repuesto</label>
+        <select asp-for="RepuestoId" class="form-select" asp-items="ViewBag.RepuestoId"><option value="">-- Seleccione un repuesto --</option></select>
+    </div>
+    <div class="mb-3"><label asp-for="TecnicoId" class="form-label">Técnico</label>
+        <select asp-for="TecnicoId" class="form-select" asp-items="ViewBag.TecnicoId"><option value="">-- Seleccione un técnico --</option></select>
+    </div>
+    <div class="mb-3"><label asp-for="CantidadUtilizada" class="form-label"></label><input asp-for="CantidadUtilizada" class="form-control" type="number" /><span asp-validation-for="CantidadUtilizada" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="CostoTotal" class="form-label"></label><input asp-for="CostoTotal" class="form-control" type="number" step="0.01" /></div>
+    <div class="mb-3"><label asp-for="Observaciones" class="form-label"></label><textarea asp-for="Observaciones" class="form-control"></textarea></div>
+    <div class="mb-3"><label asp-for="Estado" class="form-label"></label>
+        <select asp-for="Estado" class="form-select"><option value="Registrado">Registrado</option><option value="Facturado">Facturado</option></select>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

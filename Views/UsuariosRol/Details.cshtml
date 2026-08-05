@@ -1,0 +1,17 @@
+@model TechSolutionsTI.Models.UsuarioRol
+@{ ViewData["Title"] = "Detalles de Asignación"; }
+<h1>Detalles de Asignación de Rol</h1>
+<div class="card" style="max-width: 500px;"><div class="card-body">
+<dl class="row">
+    <dt class="col-sm-4">Usuario</dt><dd class="col-sm-8">@Model.Usuario?.NombreUsuario</dd>
+    <dt class="col-sm-4">Rol</dt><dd class="col-sm-8">@Model.Rol?.NombreRol</dd>
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.FechaAsignacion)</dt><dd class="col-sm-8">@Model.FechaAsignacion.ToString("dd/MM/yyyy HH:mm")</dd>
+    <dt class="col-sm-4">Asignado Por</dt><dd class="col-sm-8">@(Model.UsuarioQueAsigno?.NombreUsuario ?? "—")</dd>
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Observacion)</dt><dd class="col-sm-8">@Html.DisplayFor(model => model.Observacion)</dd>
+    <dt class="col-sm-4">Estado</dt><dd class="col-sm-8">@(Model.Estado ? "Activo" : "Inactivo")</dd>
+</dl>
+</div></div>
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model.UsuarioRolId" class="btn btn-primary">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+</div>

@@ -17,7 +17,7 @@ namespace TechSolutionsTI.Controllers
             _context = context;
         }
 
-        // GET: Tickets  (con busqueda y filtros)
+        // GET: Tickets (con busqueda y filtros)
         public async Task<IActionResult> Index(string? busqueda, string? estado, string? prioridad)
         {
             var query = _context.Tickets
@@ -61,10 +61,74 @@ namespace TechSolutionsTI.Controllers
                 .Include(t => t.Cliente)
                 .Include(t => t.Sucursal)
                 .Include(t => t.Categoria)
+                .Include(t => t.ProblemasAdicionales)
                 .FirstOrDefaultAsync(m => m.TicketId == id);
             if (ticket == null) return NotFound();
 
             return View(ticket);
+        }
+
+        // POST: Tickets/AgregarProblema
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> AgregarProblema(int ticketId, string descripcionProblema)
+        {
+            if (string.IsNullOrWhiteSpace(descripcionProblema))
+            {
+                TempData["ErrorProblema"] = "Debe escribir una descripción para el problema adicional.";
+                return RedirectToAction(nameof(Details), new { id = ticketId });
+            }
+
+            var ticketExiste = await _context.Tickets.AnyAsync(t => t.TicketId == ticketId);
+            if (!ticketExiste) return NotFound();
+
+            var nuevoProblema = new ProblemaAdicionalTicket
+            {
+                TicketId = ticketId,
+                Descripcion = descripcionProblema.Trim(),
+                FechaAgregado = DateTime.Now,
+                Resuelto = false
+            };
+
+            _context.ProblemasAdicionalesTicket.Add(nuevoProblema);
+            await _context.SaveChangesAsync();
+
+            TempData["Mensaje"] = "Problema adicional agregado correctamente.";
+            return RedirectToAction(nameof(Details), new { id = ticketId });
+        }
+
+        // POST: Tickets/EliminarProblema
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EliminarProblema(int problemaId, int ticketId)
+        {
+            var problema = await _context.ProblemasAdicionalesTicket.FindAsync(problemaId);
+            if (problema != null)
+            {
+                _context.ProblemasAdicionalesTicket.Remove(problema);
+                await _context.SaveChangesAsync();
+            }
+
+            return RedirectToAction(nameof(Details), new { id = ticketId });
+        }
+
+        // POST: Tickets/MarcarProblemaResuelto
+        // Solo Tecnicos y Administradores pueden tachar/marcar problemas como resueltos
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Tecnico,Administrador")]
+        public async Task<IActionResult> MarcarProblemaResuelto(int problemaId, int ticketId)
+        {
+            var problema = await _context.ProblemasAdicionalesTicket.FindAsync(problemaId);
+            if (problema == null) return NotFound();
+
+            // Alterna entre resuelto y no resuelto
+            problema.Resuelto = !problema.Resuelto;
+            problema.FechaResuelto = problema.Resuelto ? DateTime.Now : null;
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Details), new { id = ticketId });
         }
 
         // GET: Tickets/Create
@@ -79,8 +143,14 @@ namespace TechSolutionsTI.Controllers
         // POST: Tickets/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("TicketId,NumeroTicket,ClienteId,SucursalId,CategoriaId,Prioridad,Estado,Descripcion")] Ticket ticket)
+        public async Task<IActionResult> Create([Bind("TicketId,NumeroTicket,ClienteId,SucursalId,CategoriaId,Prioridad,Estado,Descripcion")] Ticket ticket, string[]? problemasAdicionales)
         {
+            bool numeroYaExiste = await _context.Tickets.AnyAsync(t => t.NumeroTicket == ticket.NumeroTicket);
+            if (numeroYaExiste)
+            {
+                ModelState.AddModelError(nameof(ticket.NumeroTicket), $"Ya existe un ticket registrado con el número '{ticket.NumeroTicket}'. Por favor, utilice un número diferente.");
+            }
+
             if (ModelState.IsValid)
             {
                 ticket.FechaCreacion = DateTime.Now;
@@ -88,6 +158,26 @@ namespace TechSolutionsTI.Controllers
                 {
                     _context.Add(ticket);
                     await _context.SaveChangesAsync();
+
+                    if (problemasAdicionales != null)
+                    {
+                        foreach (var descripcion in problemasAdicionales)
+                        {
+                            if (!string.IsNullOrWhiteSpace(descripcion))
+                            {
+                                _context.ProblemasAdicionalesTicket.Add(new ProblemaAdicionalTicket
+                                {
+                                    TicketId = ticket.TicketId,
+                                    Descripcion = descripcion.Trim(),
+                                    FechaAgregado = DateTime.Now,
+                                    Resuelto = false
+                                });
+                            }
+                        }
+                        await _context.SaveChangesAsync();
+                    }
+
+                    TempData["Mensaje"] = "El ticket se creó correctamente.";
                     return RedirectToAction(nameof(Index));
                 }
                 catch (DbUpdateException ex) when (ex.InnerException != null && ex.InnerException.Message.Contains("UNIQUE"))
@@ -96,7 +186,7 @@ namespace TechSolutionsTI.Controllers
                 }
                 catch (DbUpdateException)
                 {
-                    ModelState.AddModelError(string.Empty, "Ocurrió un error al guardar el ticket.");
+                    ModelState.AddModelError(string.Empty, "Ocurrió un error al guardar el ticket. Verifique los datos ingresados.");
                 }
             }
             ViewData["ClienteId"] = new SelectList(_context.Clientes, "ClienteId", "NombreCliente", ticket.ClienteId);
@@ -119,12 +209,19 @@ namespace TechSolutionsTI.Controllers
             return View(ticket);
         }
 
-        // POST: Tickets/Edit/5
+        // POST: Tickets/Edit/5 -- el numero de ticket NUNCA se modifica
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("TicketId,NumeroTicket,ClienteId,SucursalId,CategoriaId,FechaCreacion,Prioridad,Estado,Descripcion")] Ticket ticket)
         {
             if (id != ticket.TicketId) return NotFound();
+
+            var ticketOriginal = await _context.Tickets.AsNoTracking().FirstOrDefaultAsync(t => t.TicketId == id);
+            if (ticketOriginal == null) return NotFound();
+
+            ticket.NumeroTicket = ticketOriginal.NumeroTicket;
+            ticket.FechaCreacion = ticketOriginal.FechaCreacion;
+            ModelState.Remove(nameof(ticket.NumeroTicket));
 
             if (ModelState.IsValid)
             {
@@ -132,6 +229,7 @@ namespace TechSolutionsTI.Controllers
                 {
                     _context.Update(ticket);
                     await _context.SaveChangesAsync();
+                    TempData["Mensaje"] = "El ticket se actualizó correctamente.";
                     return RedirectToAction(nameof(Index));
                 }
                 catch (DbUpdateConcurrencyException)
@@ -139,9 +237,9 @@ namespace TechSolutionsTI.Controllers
                     if (!TicketExists(ticket.TicketId)) return NotFound();
                     else throw;
                 }
-                catch (DbUpdateException ex) when (ex.InnerException != null && ex.InnerException.Message.Contains("UNIQUE"))
+                catch (DbUpdateException)
                 {
-                    ModelState.AddModelError(string.Empty, "Ya existe otro ticket con ese número.");
+                    ModelState.AddModelError(string.Empty, "Ocurrió un error al guardar los cambios.");
                 }
             }
             ViewData["ClienteId"] = new SelectList(_context.Clientes, "ClienteId", "NombreCliente", ticket.ClienteId);

@@ -1,0 +1,19 @@
+@model TechSolutionsTI.Models.HistorialAcceso
+@{ ViewData["Title"] = "Detalles de Acceso"; }
+<h1>Detalles de Acceso</h1>
+<div class="card" style="max-width: 500px;"><div class="card-body">
+<dl class="row">
+    <dt class="col-sm-4">Usuario</dt><dd class="col-sm-8">@Model.Usuario?.NombreUsuario</dd>
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.FechaHoraIngreso)</dt><dd class="col-sm-8">@Model.FechaHoraIngreso.ToString("dd/MM/yyyy HH:mm")</dd>
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.FechaHoraSalida)</dt><dd class="col-sm-8">@(Model.FechaHoraSalida?.ToString("dd/MM/yyyy HH:mm") ?? "—")</dd>
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.DireccionIP)</dt><dd class="col-sm-8">@Html.DisplayFor(model => model.DireccionIP)</dd>
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Navegador)</dt><dd class="col-sm-8">@Html.DisplayFor(model => model.Navegador)</dd>
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.SistemaOperativo)</dt><dd class="col-sm-8">@Html.DisplayFor(model => model.SistemaOperativo)</dd>
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Ubicacion)</dt><dd class="col-sm-8">@Html.DisplayFor(model => model.Ubicacion)</dd>
+    <dt class="col-sm-4">Exitoso</dt><dd class="col-sm-8">@(Model.Exitoso ? "Sí" : "No")</dd>
+</dl>
+</div></div>
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model.HistorialId" class="btn btn-primary">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+</div>

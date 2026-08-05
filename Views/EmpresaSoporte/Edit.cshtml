@@ -1,0 +1,19 @@
+@model TechSolutionsTI.Models.EmpresaSoporte
+@{ ViewData["Title"] = "Editar Empresa de Soporte"; }
+<h1>Editar Empresa de Soporte</h1>
+<div class="row"><div class="col-md-6">
+<form asp-action="Edit">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="EmpresaId" />
+    <input type="hidden" asp-for="FechaRegistro" />
+    <div class="mb-3"><label asp-for="NombreEmpresa" class="form-label"></label><input asp-for="NombreEmpresa" class="form-control" /><span asp-validation-for="NombreEmpresa" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Rnc" class="form-label"></label><input asp-for="Rnc" class="form-control" /><span asp-validation-for="Rnc" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Direccion" class="form-label"></label><input asp-for="Direccion" class="form-control" /><span asp-validation-for="Direccion" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Telefono" class="form-label"></label><input asp-for="Telefono" class="form-control" /><span asp-validation-for="Telefono" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Correo" class="form-label"></label><input asp-for="Correo" class="form-control" /><span asp-validation-for="Correo" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="SitioWeb" class="form-label"></label><input asp-for="SitioWeb" class="form-control" /></div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

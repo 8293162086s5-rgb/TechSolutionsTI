@@ -53,7 +53,24 @@ namespace TechSolutionsTI.Controllers
                     .Include(t => t.Categoria)
                     .OrderByDescending(t => t.FechaCreacion)
                     .Take(5)
-                    .ToListAsync()
+                    .ToListAsync(),
+
+                // ===== Nuevas estadisticas =====
+                ArticulosStockBajo = await _context.Inventarios
+                    .Where(i => i.CantidadDisponible <= i.StockMinimo)
+                    .CountAsync(),
+
+                ContratosPorVencer = await _context.ContratosServicio
+                    .Where(c => c.Estado == "Activo" && c.FechaFin <= DateTime.Now.AddDays(30))
+                    .CountAsync(),
+
+                NotificacionesNoLeidas = await _context.Notificaciones
+                    .Where(n => !n.Leida)
+                    .CountAsync(),
+
+                MantenimientosPendientes = await _context.MantenimientosPreventivos
+                    .Where(m => m.Estado == "Programado")
+                    .CountAsync()
             };
 
             return View(viewModel);

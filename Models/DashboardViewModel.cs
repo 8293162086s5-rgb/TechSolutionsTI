@@ -15,6 +15,12 @@ namespace TechSolutionsTI.Models
         public List<EstadisticaItem> TicketsPorTecnico { get; set; } = new();
 
         public List<Ticket> TicketsRecientes { get; set; } = new();
+
+        // ===== Nuevas estadisticas =====
+        public int ArticulosStockBajo { get; set; }
+        public int ContratosPorVencer { get; set; }
+        public int NotificacionesNoLeidas { get; set; }
+        public int MantenimientosPendientes { get; set; }
     }
 
     public class EstadisticaItem

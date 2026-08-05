@@ -28,7 +28,7 @@
                 </select>
             </div>
             <div class="mb-3">
-                <label asp-for="CategoriaId" class="form-label">Categoría</label>
+                <label asp-for="CategoriaId" class="form-label">Categoría / Tipo de Problema</label>
                 <select asp-for="CategoriaId" class="form-select" asp-items="ViewBag.CategoriaId">
                     <option value="">-- Seleccione una categoría --</option>
                 </select>
@@ -47,6 +47,18 @@
                 <textarea asp-for="Descripcion" class="form-control" rows="3"></textarea>
                 <span asp-validation-for="Descripcion" class="text-danger"></span>
             </div>
+
+            <!-- ===================== PROBLEMAS ADICIONALES DEL MISMO TIPO ===================== -->
+            <div class="mb-3">
+                <label class="form-label">Problemas Adicionales del Mismo Tipo <span class="text-muted small">(opcional)</span></label>
+                <div id="contenedor-problemas">
+                    <div class="input-group mb-2">
+                        <input type="text" name="problemasAdicionales" class="form-control" placeholder="Ej. Pantalla rota" maxlength="255" />
+                    </div>
+                </div>
+                <button type="button" id="btnAgregarProblema" class="btn btn-sm btn-outline-secondary">+ Agregar otro problema similar</button>
+            </div>
+
             <div class="mb-3">
                 <label asp-for="Estado" class="form-label"></label>
                 <select asp-for="Estado" class="form-select">
@@ -63,4 +75,18 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById('btnAgregarProblema').addEventListener('click', function () {
+            const contenedor = document.getElementById('contenedor-problemas');
+            const nuevoCampo = document.createElement('div');
+            nuevoCampo.className = 'input-group mb-2';
+            nuevoCampo.innerHTML = '<input type="text" name="problemasAdicionales" class="form-control" placeholder="Ej. Batería dañada" maxlength="255" />' +
+                '<button type="button" class="btn btn-outline-danger btn-quitar">Quitar</button>';
+            contenedor.appendChild(nuevoCampo);
+
+            nuevoCampo.querySelector('.btn-quitar').addEventListener('click', function () {
+                nuevoCampo.remove();
+            });
+        });
+    </script>
 }

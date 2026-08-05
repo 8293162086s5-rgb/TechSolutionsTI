@@ -1,0 +1,23 @@
+@model TechSolutionsTI.Models.Repuesto
+@{ ViewData["Title"] = "Crear Repuesto"; }
+<h1>Crear Repuesto</h1>
+<div class="row"><div class="col-md-6">
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="InventarioId" class="form-label">Artículo de Inventario</label>
+        <select asp-for="InventarioId" class="form-select" asp-items="ViewBag.InventarioId"><option value="">-- Seleccione un artículo --</option></select>
+    </div>
+    <div class="mb-3"><label asp-for="NombreRepuesto" class="form-label"></label><input asp-for="NombreRepuesto" class="form-control" /><span asp-validation-for="NombreRepuesto" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Marca" class="form-label"></label><input asp-for="Marca" class="form-control" /><span asp-validation-for="Marca" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="ModeloCompatible" class="form-label"></label><input asp-for="ModeloCompatible" class="form-control" /></div>
+    <div class="mb-3"><label asp-for="NumeroParte" class="form-label"></label><input asp-for="NumeroParte" class="form-control" /></div>
+    <div class="mb-3"><label asp-for="PrecioCosto" class="form-label"></label><input asp-for="PrecioCosto" class="form-control" type="number" step="0.01" /><span asp-validation-for="PrecioCosto" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Observaciones" class="form-label"></label><textarea asp-for="Observaciones" class="form-control"></textarea></div>
+    <div class="mb-3"><label asp-for="Estado" class="form-label"></label>
+        <select asp-for="Estado" class="form-select"><option value="Activo">Activo</option><option value="Agotado">Agotado</option><option value="Descontinuado">Descontinuado</option></select>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

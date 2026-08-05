@@ -1,0 +1,27 @@
+@model IEnumerable<TechSolutionsTI.Models.UsoRepuesto>
+@{ ViewData["Title"] = "Uso de Repuestos"; }
+<h1>Uso de Repuestos en Tickets</h1>
+<p><a asp-action="Create" class="btn btn-primary btn-sm">+ Registrar Nuevo</a></p>
+<table class="table table-striped table-hover align-middle">
+    <thead><tr>
+        <th>Ticket</th><th>Repuesto</th><th>Cantidad</th><th>Técnico</th><th>Costo Total</th><th>Fecha</th><th></th>
+    </tr></thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.Ticket?.NumeroTicket</td>
+            <td>@item.Repuesto?.NombreRepuesto</td>
+            <td>@item.CantidadUtilizada</td>
+            <td>@item.Tecnico?.Nombres @item.Tecnico?.Apellidos</td>
+            <td>RD$ @item.CostoTotal.ToString("N2")</td>
+            <td>@item.FechaUso.ToString("dd/MM/yyyy")</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.UsoRepuestoId" class="btn btn-sm btn-outline-primary">Editar</a>
+                <a asp-action="Details" asp-route-id="@item.UsoRepuestoId" class="btn btn-sm btn-outline-secondary">Detalles</a>
+                <a asp-action="Delete" asp-route-id="@item.UsoRepuestoId" class="btn btn-sm btn-outline-danger">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+@if (!Model.Any()) { <p class="text-muted text-center">No hay usos de repuesto registrados todavía.</p> }

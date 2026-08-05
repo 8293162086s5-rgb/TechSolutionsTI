@@ -2,11 +2,21 @@
 
 @{
     ViewData["Title"] = "Detalles de Ticket";
+    bool puedeMarcarResuelto = User.IsInRole("Tecnico") || User.IsInRole("Administrador");
 }
 
 <h1>Detalles de Ticket</h1>
 
-<div class="card" style="max-width: 500px;">
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensaje"]</div>
+}
+@if (TempData["ErrorProblema"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorProblema"]</div>
+}
+
+<div class="card" style="max-width: 650px;">
     <div class="card-body">
         <dl class="row">
             <dt class="col-sm-4">@Html.DisplayNameFor(model => model.NumeroTicket)</dt>
@@ -18,7 +28,7 @@
             <dt class="col-sm-4">Sucursal</dt>
             <dd class="col-sm-8">@Model.Sucursal?.NombreSucursal</dd>
 
-            <dt class="col-sm-4">Categoría</dt>
+            <dt class="col-sm-4">Categoría / Tipo</dt>
             <dd class="col-sm-8">@Model.Categoria?.NombreCategoria</dd>
 
             <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Prioridad)</dt>
@@ -33,6 +43,91 @@
             <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Estado)</dt>
             <dd class="col-sm-8">@Html.DisplayFor(model => model.Estado)</dd>
         </dl>
+    </div>
+</div>
+
+<!-- ===================== PROBLEMAS ADICIONALES DEL MISMO TIPO ===================== -->
+<div class="card mt-4" style="max-width: 650px;">
+    <div class="card-body">
+        @{
+            var totalProblemas = Model.ProblemasAdicionales?.Count ?? 0;
+            var resueltos = Model.ProblemasAdicionales?.Count(p => p.Resuelto) ?? 0;
+        }
+        <h6 class="fw-bold mb-1">
+            Problemas Adicionales <span class="text-muted small">(mismo tipo: @Model.Categoria?.NombreCategoria)</span>
+        </h6>
+        @if (totalProblemas > 0)
+        {
+            <p class="text-muted small mb-3">@resueltos de @totalProblemas problema(s) resuelto(s)</p>
+        }
+
+        @if (Model.ProblemasAdicionales != null && Model.ProblemasAdicionales.Any())
+        {
+            <ul class="list-group mb-3">
+                @foreach (var problema in Model.ProblemasAdicionales.OrderBy(p => p.Resuelto).ThenBy(p => p.FechaAgregado))
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center @(problema.Resuelto ? "bg-light" : "")">
+                        <div class="d-flex align-items-start gap-2">
+                            @if (puedeMarcarResuelto)
+                            {
+                                <form asp-action="MarcarProblemaResuelto" method="post" class="mt-1">
+                                    <input type="hidden" name="problemaId" value="@problema.ProblemaId" />
+                                    <input type="hidden" name="ticketId" value="@Model.TicketId" />
+                                    <button type="submit" class="btn btn-sm p-0 border-0 bg-transparent" title="@(problema.Resuelto ? "Marcar como pendiente" : "Marcar como resuelto")">
+                                        @if (problema.Resuelto)
+                                        {
+                                            <span style="font-size:1.2rem;">✅</span>
+                                        }
+                                        else
+                                        {
+                                            <span style="font-size:1.2rem;">⬜</span>
+                                        }
+                                    </button>
+                                </form>
+                            }
+                            else if (problema.Resuelto)
+                            {
+                                <span style="font-size:1.2rem;">✅</span>
+                            }
+                            <div>
+                                <span style="@(problema.Resuelto ? "text-decoration: line-through; color: #888;" : "")">
+                                    @problema.Descripcion
+                                </span>
+                                <div class="text-muted small">
+                                    Agregado: @problema.FechaAgregado.ToString("dd/MM/yyyy HH:mm")
+                                    @if (problema.Resuelto && problema.FechaResuelto != null)
+                                    {
+                                        <span> · Resuelto: @problema.FechaResuelto.Value.ToString("dd/MM/yyyy HH:mm")</span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <form asp-action="EliminarProblema" method="post" onsubmit="return confirm('¿Eliminar este problema adicional?');">
+                            <input type="hidden" name="problemaId" value="@problema.ProblemaId" />
+                            <input type="hidden" name="ticketId" value="@Model.TicketId" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                        </form>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="text-muted small">Este ticket no tiene problemas adicionales registrados todavía.</p>
+        }
+
+        @if (!puedeMarcarResuelto && totalProblemas > 0)
+        {
+            <p class="text-muted small fst-italic">Solo un Técnico o Administrador puede marcar problemas como resueltos.</p>
+        }
+
+        <!-- Formulario para agregar un problema similar manualmente -->
+        <form asp-action="AgregarProblema" method="post" class="d-flex gap-2 mt-2">
+            <input type="hidden" name="ticketId" value="@Model.TicketId" />
+            <input type="text" name="descripcionProblema" class="form-control" placeholder="Ej. Pantalla rota, batería dañada..." maxlength="255" required />
+            <button type="submit" class="btn btn-primary text-nowrap">+ Agregar Problema</button>
+        </form>
+        <small class="text-muted">Usa esto para agregar más problemas del mismo tipo a este ticket, sin crear uno nuevo.</small>
     </div>
 </div>
 

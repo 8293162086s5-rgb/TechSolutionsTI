@@ -1,0 +1,22 @@
+@model TechSolutionsTI.Models.MantenimientoPreventivo
+@{ ViewData["Title"] = "Programar Mantenimiento"; }
+<h1>Programar Mantenimiento Preventivo</h1>
+<div class="row"><div class="col-md-6">
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="ActivoId" class="form-label">Activo Tecnológico</label>
+        <select asp-for="ActivoId" class="form-select" asp-items="ViewBag.ActivoId"><option value="">-- Seleccione un activo --</option></select>
+    </div>
+    <div class="mb-3"><label asp-for="TecnicoId" class="form-label">Técnico</label>
+        <select asp-for="TecnicoId" class="form-select" asp-items="ViewBag.TecnicoId"><option value="">-- Seleccione un técnico --</option></select>
+    </div>
+    <div class="mb-3"><label asp-for="FechaProgramada" class="form-label"></label><input asp-for="FechaProgramada" class="form-control" type="datetime-local" /><span asp-validation-for="FechaProgramada" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Estado" class="form-label"></label>
+        <select asp-for="Estado" class="form-select"><option value="Programado">Programado</option><option value="Realizado">Realizado</option><option value="Cancelado">Cancelado</option></select>
+    </div>
+    <div class="mb-3"><label asp-for="Observaciones" class="form-label"></label><textarea asp-for="Observaciones" class="form-control"></textarea></div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

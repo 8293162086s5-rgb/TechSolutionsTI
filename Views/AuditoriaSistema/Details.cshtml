@@ -1,0 +1,19 @@
+@model TechSolutionsTI.Models.AuditoriaSistema
+@{ ViewData["Title"] = "Detalles de Auditoría"; }
+<h1>Detalles de Evento de Auditoría</h1>
+<div class="card" style="max-width: 550px;"><div class="card-body">
+<dl class="row">
+    <dt class="col-sm-4">Usuario</dt><dd class="col-sm-8">@Model.Usuario?.NombreUsuario</dd>
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.TablaAfectada)</dt><dd class="col-sm-8">@Html.DisplayFor(model => model.TablaAfectada)</dd>
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.RegistroId)</dt><dd class="col-sm-8">#@Model.RegistroId</dd>
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.AccionRealizada)</dt><dd class="col-sm-8">@Html.DisplayFor(model => model.AccionRealizada)</dd>
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.ValoresAnteriores)</dt><dd class="col-sm-8">@Html.DisplayFor(model => model.ValoresAnteriores)</dd>
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.ValoresNuevos)</dt><dd class="col-sm-8">@Html.DisplayFor(model => model.ValoresNuevos)</dd>
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.FechaHora)</dt><dd class="col-sm-8">@Model.FechaHora.ToString("dd/MM/yyyy HH:mm")</dd>
+    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.DireccionIP)</dt><dd class="col-sm-8">@Html.DisplayFor(model => model.DireccionIP)</dd>
+</dl>
+</div></div>
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model.AuditoriaId" class="btn btn-primary">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+</div>

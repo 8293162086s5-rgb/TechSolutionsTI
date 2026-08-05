@@ -1,0 +1,26 @@
+@model TechSolutionsTI.Models.MantenimientoCorrectivo
+@{ ViewData["Title"] = "Registrar Mantenimiento Correctivo"; }
+<h1>Registrar Mantenimiento Correctivo</h1>
+<div class="row"><div class="col-md-6">
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="ActivoId" class="form-label">Activo Tecnológico</label>
+        <select asp-for="ActivoId" class="form-select" asp-items="ViewBag.ActivoId"><option value="">-- Seleccione un activo --</option></select>
+    </div>
+    <div class="mb-3"><label asp-for="TicketId" class="form-label">Ticket</label>
+        <select asp-for="TicketId" class="form-select" asp-items="ViewBag.TicketId"><option value="">-- Seleccione un ticket --</option></select>
+    </div>
+    <div class="mb-3"><label asp-for="TecnicoId" class="form-label">Técnico</label>
+        <select asp-for="TecnicoId" class="form-select" asp-items="ViewBag.TecnicoId"><option value="">-- Seleccione un técnico --</option></select>
+    </div>
+    <div class="mb-3"><label asp-for="Diagnostico" class="form-label"></label><textarea asp-for="Diagnostico" class="form-control" rows="3"></textarea><span asp-validation-for="Diagnostico" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="SolucionAplicada" class="form-label"></label><textarea asp-for="SolucionAplicada" class="form-control" rows="3"></textarea></div>
+    <div class="mb-3"><label asp-for="FechaFinalizacion" class="form-label"></label><input asp-for="FechaFinalizacion" class="form-control" type="datetime-local" /></div>
+    <div class="mb-3"><label asp-for="Estado" class="form-label"></label>
+        <select asp-for="Estado" class="form-select"><option value="En Proceso">En Proceso</option><option value="Finalizado">Finalizado</option><option value="Pendiente de Repuesto">Pendiente de Repuesto</option></select>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

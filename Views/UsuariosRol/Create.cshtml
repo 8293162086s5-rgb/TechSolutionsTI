@@ -1,0 +1,19 @@
+@model TechSolutionsTI.Models.UsuarioRol
+@{ ViewData["Title"] = "Asignar Rol a Usuario"; }
+<h1>Asignar Rol a Usuario</h1>
+<div class="row"><div class="col-md-6">
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="UsuarioId" class="form-label">Usuario</label>
+        <select asp-for="UsuarioId" class="form-select" asp-items="ViewBag.UsuarioId"><option value="">-- Seleccione un usuario --</option></select>
+    </div>
+    <div class="mb-3"><label asp-for="RolId" class="form-label">Rol</label>
+        <select asp-for="RolId" class="form-select" asp-items="ViewBag.RolId"><option value="">-- Seleccione un rol --</option></select>
+    </div>
+    <div class="mb-3"><label asp-for="Observacion" class="form-label"></label><textarea asp-for="Observacion" class="form-control"></textarea></div>
+    <div class="mb-3 form-check"><input asp-for="Estado" class="form-check-input" checked /><label asp-for="Estado" class="form-check-label"></label></div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

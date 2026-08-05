@@ -1,0 +1,35 @@
+@model IEnumerable<TechSolutionsTI.Models.Notificacion>
+@{ ViewData["Title"] = "Notificaciones"; }
+<h1>Notificaciones</h1>
+<p><a asp-action="Create" class="btn btn-primary btn-sm">+ Crear Nueva</a></p>
+<table class="table table-striped table-hover align-middle">
+    <thead><tr>
+        <th>Usuario</th><th>@Html.DisplayNameFor(model => model.Titulo)</th><th>Tipo</th><th>Prioridad</th><th>Fecha</th><th>Leída</th><th></th>
+    </tr></thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr class="@(item.Leida ? "" : "fw-bold")">
+            <td>@item.Usuario?.NombreUsuario</td>
+            <td>@Html.DisplayFor(modelItem => item.Titulo)</td>
+            <td>@Html.DisplayFor(modelItem => item.TipoNotificacion)</td>
+            <td>@Html.DisplayFor(modelItem => item.Prioridad)</td>
+            <td>@item.FechaEnvio.ToString("dd/MM/yyyy HH:mm")</td>
+            <td>
+                @if (item.Leida) { <span class="badge bg-success">Leída</span> }
+                else {
+                    <form asp-action="MarcarLeida" method="post" class="d-inline">
+                        <input type="hidden" name="id" value="@item.NotificacionId" />
+                        <button type="submit" class="btn btn-sm btn-outline-secondary">Marcar leída</button>
+                    </form>
+                }
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.NotificacionId" class="btn btn-sm btn-outline-primary">Editar</a>
+                <a asp-action="Details" asp-route-id="@item.NotificacionId" class="btn btn-sm btn-outline-secondary">Detalles</a>
+                <a asp-action="Delete" asp-route-id="@item.NotificacionId" class="btn btn-sm btn-outline-danger">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+@if (!Model.Any()) { <p class="text-muted text-center">No hay notificaciones registradas todavía.</p> }

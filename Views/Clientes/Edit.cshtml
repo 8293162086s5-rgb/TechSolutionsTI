@@ -1,69 +1,69 @@
-﻿@model TechSolutionsTI.Models.Cliente
+@model TechSolutionsTI.Models.Cliente
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Editar Cliente";
 }
 
-<h1>Edit</h1>
+<h1>Editar Cliente</h1>
 
-<h4>Cliente</h4>
-<hr />
 <div class="row">
-    <div class="col-md-4">
+    <div class="col-md-6">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="ClienteId" />
-            <div class="form-group">
-                <label asp-for="Rnc" class="control-label"></label>
+            <div class="mb-3">
+                <label asp-for="Rnc" class="form-label"></label>
                 <input asp-for="Rnc" class="form-control" />
                 <span asp-validation-for="Rnc" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="NombreCliente" class="control-label"></label>
+            <div class="mb-3">
+                <label asp-for="NombreCliente" class="form-label"></label>
                 <input asp-for="NombreCliente" class="form-control" />
                 <span asp-validation-for="NombreCliente" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="TipoCliente" class="control-label"></label>
-                <input asp-for="TipoCliente" class="form-control" />
+            <div class="mb-3">
+                <label asp-for="TipoCliente" class="form-label"></label>
+                <select asp-for="TipoCliente" class="form-select">
+                    <option value="Comercial">Comercial</option>
+                    <option value="Corporativo">Corporativo</option>
+                    <option value="Educativo">Educativo</option>
+                    <option value="Financiero">Financiero</option>
+                </select>
                 <span asp-validation-for="TipoCliente" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="DireccionPrincipal" class="control-label"></label>
+            <div class="mb-3">
+                <label asp-for="DireccionPrincipal" class="form-label"></label>
                 <input asp-for="DireccionPrincipal" class="form-control" />
                 <span asp-validation-for="DireccionPrincipal" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Telefono" class="control-label"></label>
+            <div class="mb-3">
+                <label asp-for="Telefono" class="form-label"></label>
                 <input asp-for="Telefono" class="form-control" />
                 <span asp-validation-for="Telefono" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="CorreoCorporativo" class="control-label"></label>
+            <div class="mb-3">
+                <label asp-for="CorreoCorporativo" class="form-label"></label>
                 <input asp-for="CorreoCorporativo" class="form-control" />
                 <span asp-validation-for="CorreoCorporativo" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="FechaRegistro" class="control-label"></label>
-                <input asp-for="FechaRegistro" class="form-control" />
-                <span asp-validation-for="FechaRegistro" class="text-danger"></span>
+            <div class="mb-3">
+                <label class="form-label">Fecha de Registro</label>
+                <input value="@Model.FechaRegistro.ToString("dd/MM/yyyy HH:mm")" class="form-control" readonly disabled />
+                <input type="hidden" asp-for="FechaRegistro" />
             </div>
-            <div class="form-group">
-                <label asp-for="Estado" class="control-label"></label>
-                <input asp-for="Estado" class="form-control" />
-                <span asp-validation-for="Estado" class="text-danger"></span>
+            <div class="mb-3">
+                <label asp-for="Estado" class="form-label"></label>
+                <select asp-for="Estado" class="form-select">
+                    <option value="Activo">Activo</option>
+                    <option value="Inactivo">Inactivo</option>
+                </select>
             </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
         </form>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <partial name="_ValidationScriptsPartial" />
 }

@@ -1,0 +1,26 @@
+@model TechSolutionsTI.Models.Documento
+@{ ViewData["Title"] = "Subir Documento"; }
+<h1>Subir Documento</h1>
+<div class="row"><div class="col-md-6">
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="ClienteId" class="form-label">Cliente</label>
+        <select asp-for="ClienteId" class="form-select" asp-items="ViewBag.ClienteId"><option value="">-- Seleccione un cliente --</option></select>
+    </div>
+    <div class="mb-3"><label asp-for="NombreDocumento" class="form-label"></label><input asp-for="NombreDocumento" class="form-control" /><span asp-validation-for="NombreDocumento" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="TipoDocumento" class="form-label"></label>
+        <select asp-for="TipoDocumento" class="form-select"><option value="Contrato">Contrato</option><option value="Factura">Factura</option><option value="Informe">Informe</option><option value="Manual">Manual</option><option value="Otro">Otro</option></select>
+    </div>
+    <div class="mb-3"><label asp-for="RutaArchivo" class="form-label"></label><input asp-for="RutaArchivo" class="form-control" placeholder="/documentos/archivo.pdf" /><span asp-validation-for="RutaArchivo" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="UsuarioId" class="form-label">Usuario que Sube</label>
+        <select asp-for="UsuarioId" class="form-select" asp-items="ViewBag.UsuarioId"><option value="">-- Seleccione un usuario --</option></select>
+    </div>
+    <div class="mb-3"><label asp-for="VersionDocumento" class="form-label"></label><input asp-for="VersionDocumento" class="form-control" value="1.0" /></div>
+    <div class="mb-3"><label asp-for="Estado" class="form-label"></label>
+        <select asp-for="Estado" class="form-select"><option value="Activo">Activo</option><option value="Archivado">Archivado</option></select>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
